@@ -22,7 +22,9 @@ export async function extractFromScreenshot(bytes: Buffer, mediaType: ImageType)
 	const client = new Anthropic();
 	const res = await client.messages.create({
 		model: process.env.ANTHROPIC_MODEL ?? 'claude-haiku-5-5',
-		max_tokens: 400,
+		// Reading six labels needs no reasoning; with thinking on, the model used up a small limit before answering.
+		max_tokens: 1500,
+		thinking: { type: 'disabled' },
 		messages: [
 			{
 				role: 'user',
