@@ -12,12 +12,13 @@ export const load: PageServerLoad = ({ locals }) => {
 		.prepare(
 			`SELECT g.code, g.title, g.year, g.phase, g.created_at,
 			   (SELECT COUNT(*) FROM members WHERE game_id=g.id) AS players,
-			   (SELECT COUNT(*) FROM entries WHERE game_id=g.id AND status='mapped') AS graphs
+			   (SELECT COUNT(*) FROM entries WHERE game_id=g.id AND status='mapped') AS graphs,
+			   (g.host_user_id=?) AS is_host
 			 FROM games g
 			 WHERE g.host_user_id=? OR EXISTS (SELECT 1 FROM members m WHERE m.game_id=g.id AND m.user_id=?)
 			 ORDER BY g.created_at DESC LIMIT 50`
 		)
-		.all(locals.user.id, locals.user.id) as { code: string; title: string; year: number; phase: string; players: number; graphs: number }[];
+		.all(locals.user.id, locals.user.id, locals.user.id) as { code: string; title: string; year: number; phase: string; players: number; graphs: number; is_host: number }[];
 	const years = replayYears();
 	const year = years[0]; // newest year that actually has a Replay
 	return {

@@ -129,7 +129,7 @@
 				<h2>Your games</h2>
 				{#each data.games as g}
 					<a class="game" href="/g/{g.code}">
-						<span class="gtitle">{g.title}</span>
+						<span class="gtitle">{g.title} <span class="role" class:host={g.is_host}>{g.is_host ? "Host" : "Player"}</span></span>
 						<span class="gmeta">
 							{g.year} Replay · {g.phase === 'collecting' ? 'collecting graphs' : g.phase === 'guessing' ? 'guessing' : 'results'}
 						</span>
@@ -168,6 +168,22 @@
 		font-size: 1.15rem;
 		font-weight: 600;
 		color: var(--text-title);
+	}
+	.role {
+		font-size: 0.7rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.04em;
+		vertical-align: middle;
+		margin-left: 0.4rem;
+		padding: 0.1rem 0.5rem;
+		border-radius: 2px;
+		background: var(--dull-8, #3d4450);
+		color: var(--text-body, #acb2b8);
+	}
+	.role.host {
+		background: var(--green-ok-bg, #4c6b22);
+		color: #d2e885;
 	}
 	.gmeta {
 		grid-area: meta;
