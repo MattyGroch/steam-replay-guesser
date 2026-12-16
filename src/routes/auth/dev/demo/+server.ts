@@ -12,10 +12,10 @@ import type { RequestHandler } from './$types';
 const PLAYERS: { name: string; axes: [string, number][] }[] = [
 	{ name: 'Ada (demo)', axes: [['Grand Strategy', 1], ['4X', 0.8], ['City Builder', 0.55], ['Turn-Based Strategy', 0.5], ['Puzzle', 0.2], ['Co-op', 0.1]] },
 	{ name: 'Bram (demo)', axes: [['FPS', 1], ['Hero Shooter', 0.7], ['Extraction Shooter', 0.55], ['Competitive', 0.5], ['Looter Shooter', 0.3], ['Tactical', 0.15]] },
-	{ name: 'Cleo (demo)', axes: [['Cozy', 1], ['Farming Sim', 0.85], ['Life Sim', 0.6], ['Relaxing', 0.45], ['Crafting', 0.4], ['Cute', 0.25]] },
-	{ name: 'Dex (demo)', axes: [['Souls-like', 1], ['Action RPG', 0.75], ['Metroidvania', 0.6], ['Difficult', 0.5], ['Dark Fantasy', 0.35], ['Boss Rush', 0.2]] },
+	{ name: 'Cleo (demo)', axes: [['Cozy', 1], ['Farming Sim', 0.85], ['Life Sim', 0.6], ['Relaxing', 0.45], ['Co-op', 0.4], ['Indie', 0.25]] },
+	{ name: 'Dex (demo)', axes: [['Souls-like', 1], ['Action RPG', 0.75], ['Metroidvania', 0.6], ['Difficult', 0.5], ['Story Rich', 0.35], ['Roguelike', 0.3]] },
 	{ name: 'Edda (demo)', axes: [['Visual Novel', 0.9], ['Story Rich', 1], ['Choices Matter', 0.6], ['Anime', 0.55], ['Mystery', 0.4], ['Walking Simulator', 0.15]] },
-	{ name: 'Finn (demo)', axes: [['Roguelike', 1], ['Deckbuilder', 0.9], ['Bullet Heaven', 0.65], ['Pixel Graphics', 0.4], ['Indie', 0.35], ['Auto Battler', 0.3]] }
+	{ name: 'Finn (demo)', axes: [['Roguelike', 1], ['Deckbuilder', 0.9], ['Bullet Heaven', 0.65], ['Pixel Graphics', 0.4], ['Indie', 0.55], ['Action RPG', 0.3]] }
 ];
 const YOU: [string, number][] = [['Trains', 0.9], ['Automation', 1], ['Factory Builder', 0.7], ['Logistics', 0.5], ['Sandbox', 0.35], ['Destruction', 0.2]];
 

@@ -2,6 +2,7 @@
 	import { goto, invalidate } from '$app/navigation';
 	import ReplayCard from '#lib/components/ReplayCard.svelte';
 	import RadarChart from '#lib/components/RadarChart.svelte';
+	import { funFacts } from '#lib/fun-facts.ts';
 	import { discordMarkdown, resultsSvg, svgToPng, type ShareData } from '#lib/share.ts';
 	import type { PageProps } from './$types';
 
@@ -113,6 +114,7 @@
 
 	const taken = (label: string) => new Set(Object.entries(picks).filter(([l, x]) => l !== label && x !== '').map(([, x]) => x));
 
+	const facts = $derived(v.phase === 'revealed' ? funFacts(v.graphs) : []);
 	const share = $derived<ShareData | null>(
 		v.phase === 'revealed'
 			? {
@@ -284,6 +286,14 @@
 			<button class="ghost" type="button" onclick={saveImage}>Download image</button>
 		</div>
 	</section>
+	{#if facts.length}
+		<section class="card">
+			<h2>Fun facts</h2>
+			<ul class="facts">
+				{#each facts as f}<li><span class="ico">{f.icon}</span><span><b>{f.title}</b><br />{f.text}</span></li>{/each}
+			</ul>
+		</section>
+	{/if}
 	<div class="grid">
 		{#each v.graphs as g (g.label)}
 			<div class="hero">
@@ -299,6 +309,22 @@
 {/if}
 
 <style>
+	.facts {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+		gap: 0.8rem 1.2rem;
+	}
+	.facts li {
+		display: flex;
+		gap: 0.7rem;
+	}
+	.facts .ico {
+		font-size: 1.6rem;
+		line-height: 1.2;
+	}
 	.add {
 		border-top: 1px solid var(--line);
 		margin-top: 1rem;

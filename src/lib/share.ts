@@ -1,3 +1,4 @@
+import { funFacts } from './fun-facts.ts';
 import { radarPoint, radarPolygon, radarRing, type RadarAxis } from './radar.ts';
 
 export interface RevealedGraph {
@@ -29,6 +30,11 @@ export function discordMarkdown(d: ShareData): string {
 			.join(', ');
 		const right = g.guesses.filter((x) => x.correct).length;
 		lines.push(`${g.label}. ||${g.owner}|| (${top}) — ${right}/${g.guesses.length} guessed it`);
+	}
+	const facts = funFacts(d.graphs);
+	if (facts.length) {
+		lines.push('', '**Fun facts**');
+		for (const f of facts) lines.push(`${f.icon} **${f.title}:** ||${f.text}||`);
 	}
 	return lines.join('\n');
 }
