@@ -1,0 +1,161 @@
+/*
+ * Look & feel modelled on the Steam store's dark theme. Colour values are taken from
+ * Steam's public stylesheet tokens (greyneutral / blue scales, text-light roles).
+ * No Valve logos or fonts are bundled: "Motiva Sans" is used only if the visitor has it installed.
+ */
+:root {
+	--font: 'Motiva Sans', Twemoji, 'Noto Sans', Helvetica, Arial, sans-serif;
+
+	/* greyneutral scale */
+	--dull-1: #060a0e;
+	--dull-2: #0e141b;
+	--dull-3: #141a21;
+	--dull-4: #171d25;
+	--dull-5: #1d1f23;
+	--dull-6: #23262e;
+	--dull-7: #2d323d;
+	--dull-8: #3d4450;
+	--dull-9: #48505e;
+	--dull-10: #67707b;
+	--dull-11: #8b929a;
+	--dull-12: #b8bcbf;
+
+	/* blue accent scale */
+	--blue-3: #0d2847;
+	--blue-6: #104d87;
+	--blue-7: #2870bd;
+	--blue-8: #1a9fff;
+	--blue-10: #56abff;
+	--blue-11: #70b8ff;
+	--blue-12: #c2e6ff;
+
+	--green-ok: #a1bf07;
+	--green-ok-bg: #46602a;
+	--red: #e5645f;
+
+	--text-title: #f1f2f3;
+	--text-body: #acb2b8;
+	--text-desc: #9a9fa5;
+	--text-note: #636b74;
+
+	--bg: var(--dull-4);
+	--header-bg: #171a21;
+	--line: rgba(255, 255, 255, 0.1);
+	--radius: 3px;
+
+	/* Steam's panel: soft top-left highlight over a flat surface */
+	--panel: radial-gradient(circle at 0 0, #4a515c66 0%, #4b515c00 60%), #25282e;
+	/* Replay hero green (graph cards, hero) */
+	--replay: linear-gradient(135deg, #35601f 0%, #1a3112 35%, #0a1008 75%, #060a05 100%);
+	--btn-blue: linear-gradient(90deg, #47bfff 5%, #1a44c2 60%);
+	--btn-green: linear-gradient(90deg, #75b022 5%, #588a1b 95%);
+
+	color-scheme: dark;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	background: var(--bg);
+	color: var(--text-body);
+	font: 14px/1.5 var(--font);
+}
+a {
+	color: var(--blue-10);
+	text-decoration: none;
+}
+a:hover {
+	color: #fff;
+}
+h1,
+h2,
+h3 {
+	margin: 0 0 0.6rem;
+	color: var(--text-title);
+	font-weight: 700;
+	letter-spacing: 0.01em;
+}
+h1 {
+	font-size: 1.9rem;
+}
+h2 {
+	font-size: 1.05rem;
+	text-transform: uppercase;
+	color: var(--blue-8);
+}
+
+.card {
+	background: var(--panel);
+	border-radius: var(--radius);
+	padding: 1rem 1.2rem;
+	margin: 1rem 0;
+	box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+}
+.hero {
+	background: var(--replay);
+	border-radius: var(--radius);
+	padding: 1.2rem 1.4rem;
+	margin: 1rem 0;
+	box-shadow: 0 0 12px rgba(0, 0, 0, 0.5);
+}
+.muted {
+	color: var(--text-desc);
+	font-size: 0.9rem;
+}
+.err {
+	color: var(--red);
+}
+.ok {
+	color: var(--green-ok);
+}
+
+button {
+	background: var(--btn-blue);
+	color: #fff;
+	border: 0;
+	border-radius: 2px;
+	padding: 0.45rem 1rem;
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+	transition: filter 0.15s;
+}
+button:hover:enabled {
+	filter: brightness(1.15);
+}
+button:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+button.ghost {
+	background: rgba(103, 193, 245, 0.1);
+	color: var(--blue-11);
+}
+button.green {
+	background: var(--btn-green);
+}
+button.danger {
+	background: #a33a36;
+}
+
+input[type='text'],
+input[type='search'],
+select {
+	background: rgba(0, 0, 0, 0.3);
+	color: var(--text-title);
+	border: 1px solid #000;
+	border-radius: var(--radius);
+	box-shadow: inset 0 0 4px #000;
+	padding: 0.4rem 0.6rem;
+	font: inherit;
+}
+input:focus,
+select:focus {
+	outline: 1px solid var(--blue-8);
+}
+input[type='range'] {
+	accent-color: var(--blue-8);
+}
+input[type='checkbox'] {
+	accent-color: var(--blue-8);
+}

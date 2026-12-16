@@ -1,0 +1,33 @@
+# Steam Replay Guesser behind Traefik, same shape as the other Portainer stacks.
+# Portainer: new stack from this repo (build context = repo root), env vars from .env.example.
+name: steam-replay-guesser
+
+services:
+  steam-replay-guesser:
+    build: .
+    container_name: steam-replay-guesser
+    restart: unless-stopped
+    environment:
+      - ORIGIN=https://steam-replay.amongthefence.com
+      - DATABASE_PATH=/data/app.db
+      - DISCORD_CLIENT_ID=${DISCORD_CLIENT_ID:-${DISCORD_APP_ID:-}}
+      - DISCORD_CLIENT_SECRET=${DISCORD_CLIENT_SECRET:-${DISCORD_APP_SECRET:-}}
+      - ALLOWED_GUILD_ID=${ALLOWED_GUILD_ID:-}
+      - STEAM_API_KEY=${STEAM_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      # The app sits behind Traefik: trust its forwarded host/proto for same-origin checks.
+      - PROTOCOL_HEADER=x-forwarded-proto
+      - HOST_HEADER=x-forwarded-host
+    volumes:
+      - /var/config/steam-replay-guesser:/data
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.steam-replay.entrypoints=websecure"
+      - "traefik.http.routers.steam-replay.rule=Host(`steam-replay.amongthefence.com`)"
+      - "traefik.http.services.steam-replay.loadbalancer.server.port=3000"
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
