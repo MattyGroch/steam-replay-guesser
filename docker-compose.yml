@@ -5,6 +5,8 @@ name: steam-replay-guesser
 services:
   steam-replay-guesser:
     build: .
+    # Portainer's redeploy only runs `compose up`, which reuses an existing image; rebuild from the pulled source every time.
+    pull_policy: build
     container_name: steam-replay-guesser
     restart: unless-stopped
     environment:
