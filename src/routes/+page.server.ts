@@ -10,11 +10,14 @@ export const load: PageServerLoad = ({ locals }) => {
 	if (!locals.user) return { games: [], devLogin, discord, years: replayYears(), latestYear: replayYears()[0] };
 	const games = getDb()
 		.prepare(
-			`SELECT DISTINCT g.code, g.title, g.year, g.phase, g.created_at FROM games g
-			 LEFT JOIN members m ON m.game_id=g.id
-			 WHERE g.host_user_id=? OR m.user_id=? ORDER BY g.created_at DESC LIMIT 50`
+			`SELECT g.code, g.title, g.year, g.phase, g.created_at,
+			   (SELECT COUNT(*) FROM members WHERE game_id=g.id) AS players,
+			   (SELECT COUNT(*) FROM entries WHERE game_id=g.id AND status='mapped') AS graphs
+			 FROM games g
+			 WHERE g.host_user_id=? OR EXISTS (SELECT 1 FROM members m WHERE m.game_id=g.id AND m.user_id=?)
+			 ORDER BY g.created_at DESC LIMIT 50`
 		)
-		.all(locals.user.id, locals.user.id) as { code: string; title: string; year: number; phase: string }[];
+		.all(locals.user.id, locals.user.id) as { code: string; title: string; year: number; phase: string; players: number; graphs: number }[];
 	const years = replayYears();
 	const year = years[0]; // newest year that actually has a Replay
 	return {

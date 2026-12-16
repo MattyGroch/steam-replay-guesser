@@ -72,7 +72,7 @@
 						</span>
 					</p>
 				{:else}
-					<p class="muted">Link it to import your own graph and to pick from your Steam friends. Your Steam profile and friends list need to be public.</p>
+					<p class="muted">Link it to import your own graph automatically. Your Replay needs to be public for that, or you can upload a screenshot.</p>
 				{/if}
 				<form class="link" onsubmit={(e) => { e.preventDefault(); void saveSteam(); }}>
 					<input type="text" placeholder="steamcommunity.com/id/you, a replay link, or a SteamID64" bind:value={steamInput} />
@@ -128,7 +128,16 @@
 			<section class="card">
 				<h2>Your games</h2>
 				{#each data.games as g}
-					<p><a href="/g/{g.code}">{g.title}</a> <span class="muted">· {g.year} · {g.phase}</span></p>
+					<a class="game" href="/g/{g.code}">
+						<span class="gtitle">{g.title}</span>
+						<span class="gmeta">
+							{g.year} Replay · {g.phase === 'collecting' ? 'collecting graphs' : g.phase === 'guessing' ? 'guessing' : 'results'}
+						</span>
+						<span class="gcount">
+							<b>{g.players}</b> {g.players === 1 ? 'player' : 'players'}
+							{#if g.phase === 'collecting'}· <b>{g.graphs}</b> {g.graphs === 1 ? 'graph' : 'graphs'} in{/if}
+						</span>
+					</a>
 				{:else}
 					<p class="muted">Nothing yet — create one, or open a link a friend sent you.</p>
 				{/each}
@@ -138,6 +147,42 @@
 {/if}
 
 <style>
+	.game {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		grid-template-areas: 'title count' 'meta count';
+		gap: 0.15rem 1rem;
+		align-items: center;
+		padding: 0.9rem 1rem;
+		margin: 0.5rem 0;
+		background: var(--dull-9, rgba(255, 255, 255, 0.04));
+		border-radius: 3px;
+		border-left: 3px solid var(--blue-8, #1a9fff);
+		text-decoration: none;
+	}
+	.game:hover {
+		background: rgba(103, 193, 245, 0.12);
+	}
+	.gtitle {
+		grid-area: title;
+		font-size: 1.15rem;
+		font-weight: 600;
+		color: var(--text-title);
+	}
+	.gmeta {
+		grid-area: meta;
+		color: var(--text-muted, #9a9fa5);
+		font-size: 0.9rem;
+	}
+	.gcount {
+		grid-area: count;
+		text-align: right;
+		color: var(--text-body, #acb2b8);
+	}
+	.gcount b {
+		color: var(--text-title);
+		font-size: 1.1rem;
+	}
 	.split {
 		display: grid;
 		grid-template-columns: 1fr 2fr;
